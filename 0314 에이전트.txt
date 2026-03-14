@@ -1,0 +1,4 @@
+*MCP란?
+- 모든 인터넷 통신 프로세스
+- Claude MCP 검색
+https://code.claude.com/docs/ko/mcp
