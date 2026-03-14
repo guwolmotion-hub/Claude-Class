@@ -3,3 +3,12 @@ node_modules/
 *.avif
 *.png
 *.xlsx
+
+# Claude 캐시/세션/히스토리 제외
+.claude/cache/
+.claude/sessions/
+.claude/backups/
+.claude/file-history/
+.claude/shell-snapshots/
+.claude/history.jsonl
+.claude/ide/

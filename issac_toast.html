@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이삭토스트 소개</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 480px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: #1652C8;
+      color: #fff;
+      padding: 60px 32px 48px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: #FFD93D; }
+    .hero p {
+      font-size: 14px;
+      line-height: 1.8;
+      opacity: 0.88;
+      margin-bottom: 32px;
+    }
+    .hero-img-wrap {
+      position: relative;
+      height: 220px;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+    }
+    .deco-circle.c1 { width: 90px; height: 90px; top: -20px; left: -20px; }
+    .deco-circle.c2 { width: 60px; height: 60px; bottom: 10px; right: -10px; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      padding: 28px 0 12px;
+      color: #1652C8;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .divider::after {
+      content: '';
+      display: block;
+      width: 2px;
+      height: 36px;
+      background: #1652C8;
+      margin: 10px auto 0;
+    }
+
+    /* ── WHY 3 ── */
+    .why-section {
+      background: #fff;
+      padding: 16px 32px 40px;
+      text-align: center;
+    }
+    .why-section h2 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #111;
+      line-height: 1.35;
+      margin-bottom: 32px;
+    }
+    .why-section h2 em { color: #1652C8; font-style: normal; }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #FFD93D;
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(255,217,61,0.4);
+    }
+    .badge .num { font-size: 22px; font-weight: 900; color: #1652C8; }
+    .why-img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      height: 200px;
+    }
+
+    /* ── ANSWER SECTION ── */
+    .answer-section {
+      padding: 40px 32px;
+    }
+    .answer-section.blue-bg {
+      background: #1652C8;
+      color: #fff;
+    }
+    .answer-section.white-bg {
+      background: #fff;
+      color: #111;
+    }
+    .answer-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #FFD93D;
+      margin-bottom: 6px;
+    }
+    .answer-section.white-bg .answer-label { color: #1652C8; }
+    .answer-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .answer-desc {
+      font-size: 13.5px;
+      line-height: 1.9;
+      opacity: 0.88;
+      margin-bottom: 24px;
+    }
+    .answer-img {
+      width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      height: 220px;
+    }
+    .icon-row {
+      display: flex;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .icon-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+    .icon-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .icon-box span { font-size: 12px; opacity: 0.9; font-weight: 500; }
+
+    /* ── HOW TO ── */
+    .howto-section {
+      background: #fff;
+      padding: 40px 32px;
+    }
+    .howto-section h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #1652C8;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+      align-items: flex-start;
+    }
+    .step-num {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1652C8;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+    .step-num small { font-size: 9px; font-weight: 400; opacity: 0.8; }
+    .step-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #111; }
+    .step-content p { font-size: 13px; line-height: 1.8; color: #555; }
+    .step-img {
+      width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      height: 180px;
+      margin-top: 8px;
+    }
+
+    /* ── MENU TYPES ── */
+    .menu-section {
+      background: #f8f9fd;
+      padding: 40px 32px;
+    }
+    .menu-section h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #111;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .menu-section h2 em { color: #1652C8; font-style: normal; }
+    .menu-sub {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 28px;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .menu-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .menu-card-body {
+      padding: 16px 20px 20px;
+    }
+    .menu-card-body h3 { font-size: 17px; font-weight: 700; color: #111; margin-bottom: 4px; }
+    .menu-card-body p { font-size: 13px; color: #666; line-height: 1.7; }
+
+    /* ── OUTRO ── */
+    .outro {
+      background: #1652C8;
+      color: #fff;
+      text-align: center;
+      padding: 52px 32px;
+    }
+    .outro h2 { font-size: 26px; font-weight: 900; line-height: 1.4; margin-bottom: 12px; }
+    .outro h2 span { color: #FFD93D; }
+    .outro p { font-size: 14px; opacity: 0.85; line-height: 1.8; margin-bottom: 32px; }
+    .cta-btn {
+      display: inline-block;
+      background: #FFD93D;
+      color: #1a1a1a;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    /* placeholder image replacement with gradient boxes */
+    .img-placeholder {
+      width: 100%;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="hero-badge">ISSAC TOAST</div>
+    <h1>이삭토스트<br><span>3가지 해답은?</span></h1>
+    <p>신선한 재료와 정성 가득한 손맛으로<br>
+      1995년부터 이어온 대한민국 대표 토스트</p>
+    <div class="hero-img-wrap">
+      <div class="img-placeholder" style="height:220px; background:linear-gradient(135deg,#0d3fa0,#1e5fd4); border-radius:16px;">
+        🥪 이삭토스트 대표 이미지
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">이삭토스트란?</div>
+
+  <!-- WHY 3 -->
+  <section class="why-section">
+    <h2>이삭토스트의<br><em>3가지 핵심 가치</em></h2>
+    <div class="badges">
+      <div class="badge">
+        <span class="num">30</span>
+        <span>년 전통</span>
+      </div>
+      <div class="badge">
+        <span class="num">100%</span>
+        <span>국내산 재료</span>
+      </div>
+      <div class="badge">
+        <span class="num">직접</span>
+        <span>즉석 조리</span>
+      </div>
+    </div>
+    <div class="img-placeholder" style="height:200px; background:linear-gradient(135deg,#f9a825,#ffd54f); border-radius:16px;">
+      🍳 갓 구운 토스트 이미지
+    </div>
+  </section>
+
+  <!-- ANSWER 1 -->
+  <section class="answer-section blue-bg">
+    <div class="answer-label">ANSWER 1</div>
+    <div class="answer-title">손님이 주문하는 순간<br>바로 만드는 즉석 토스트</div>
+    <div class="answer-desc">
+      이삭토스트는 미리 만들어 두지 않습니다.<br>
+      주문 즉시 달걀을 깨고, 채소를 볶고,<br>
+      빵을 구워 따뜻하게 제공합니다.<br>
+      갓 만든 신선함이 곧 이삭토스트의 맛입니다.
+    </div>
+    <div class="img-placeholder" style="height:220px; background:linear-gradient(135deg,#0a3080,#1652C8); border-radius:14px; border:2px solid rgba(255,255,255,0.3);">
+      🥚 즉석 조리 과정 이미지
+    </div>
+  </section>
+
+  <!-- ANSWER 2 -->
+  <section class="answer-section white-bg">
+    <div class="answer-label">ANSWER 2</div>
+    <div class="answer-title">부담 없는 가격,<br>든든한 한 끼</div>
+    <div class="answer-desc">
+      합리적인 가격으로 아침을 든든하게!<br>
+      대부분의 토스트가 2,500원~5,000원대로<br>
+      누구나 부담 없이 즐길 수 있는 가격을 유지합니다.<br>
+      가성비 최고의 한 끼를 경험해 보세요.
+    </div>
+    <div class="img-placeholder" style="height:220px; background:linear-gradient(135deg,#ffeaa7,#fdcb6e); border-radius:14px;">
+      💰 가격표 / 메뉴판 이미지
+    </div>
+  </section>
+
+  <!-- ANSWER 3 -->
+  <section class="answer-section blue-bg">
+    <div class="answer-label">ANSWER 3</div>
+    <div class="answer-title">무방부제·무색소<br>믿을 수 있는 재료</div>
+    <div class="answer-desc">
+      이삭토스트는 인공 방부제·색소·향료를 사용하지 않아<br>
+      어린이부터 어른까지 안심하고 드실 수 있습니다.
+    </div>
+    <div class="icon-row">
+      <div class="icon-box">
+        <div class="icon-circle">🚫</div>
+        <span>방부제 無</span>
+      </div>
+      <div class="icon-box">
+        <div class="icon-circle">🎨</div>
+        <span>색소 無</span>
+      </div>
+      <div class="icon-box">
+        <div class="icon-circle">🧪</div>
+        <span>인공향 無</span>
+      </div>
+    </div>
+    <div class="img-placeholder" style="height:200px; background:linear-gradient(135deg,#0a3080,#1652C8); border-radius:14px; border:2px solid rgba(255,255,255,0.3);">
+      🥗 신선한 채소 재료 이미지
+    </div>
+  </section>
+
+  <!-- HOW TO ENJOY -->
+  <section class="howto-section">
+    <h2>이삭토스트!<br>이렇게 즐겨보세요</h2>
+
+    <div class="step">
+      <div class="step-num">
+        <small>01</small>
+        주문
+      </div>
+      <div class="step-content">
+        <h3>취향에 따라 골라요</h3>
+        <p>클래식·치즈·야채 등 다양한 메뉴 중<br>
+          원하는 토스트를 선택하고 추가 옵션을 더해 보세요.</p>
+      </div>
+    </div>
+    <div class="img-placeholder" style="height:160px; background:linear-gradient(135deg,#dfe6e9,#b2bec3); border-radius:14px; margin-bottom:24px;">
+      📋 메뉴 주문 이미지
+    </div>
+
+    <div class="step">
+      <div class="step-num">
+        <small>02</small>
+        즉석
+      </div>
+      <div class="step-content">
+        <h3>눈앞에서 바로 만들어요</h3>
+        <p>달걀을 풀고, 채소를 볶고,<br>
+          빵을 노릇노릇하게 구워드립니다.<br>
+          기다리는 시간도 구경하는 재미!</p>
+      </div>
+    </div>
+    <div class="img-placeholder" style="height:160px; background:linear-gradient(135deg,#fdcb6e,#e17055); border-radius:14px; margin-bottom:24px;">
+      🍳 즉석 조리 영상 썸네일
+    </div>
+
+    <div class="step">
+      <div class="step-num">
+        <small>03</small>
+        맛있게
+      </div>
+      <div class="step-content">
+        <h3>이것저것 올려 먹어요!</h3>
+        <p>케첩·마요·머스터드 소스로<br>
+          나만의 토스트를 완성해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU TYPES -->
+  <section class="menu-section">
+    <h2>토스트 <em>종류</em></h2>
+    <p class="menu-sub">취향에 맞게 골라 드세요</p>
+
+    <div class="menu-card">
+      <div class="img-placeholder" style="height:160px; background:linear-gradient(135deg,#f9ca24,#f0932b); border-radius:0;">
+        🍞 클래식 토스트
+      </div>
+      <div class="menu-card-body">
+        <h3>클래식 토스트</h3>
+        <p>이삭토스트의 시작. 달걀·야채·햄이 어우러진<br>
+          가장 사랑받는 기본 메뉴입니다.</p>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="img-placeholder" style="height:160px; background:linear-gradient(135deg,#6c5ce7,#a29bfe); border-radius:0;">
+        🧀 치즈 토스트
+      </div>
+      <div class="menu-card-body">
+        <h3>치즈 토스트</h3>
+        <p>고소하고 진한 체다치즈를 듬뿍 올린<br>
+          치즈 러버를 위한 특별 메뉴.</p>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="img-placeholder" style="height:160px; background:linear-gradient(135deg,#00b894,#00cec9); border-radius:0;">
+        🥬 야채 토스트
+      </div>
+      <div class="menu-card-body">
+        <h3>야채 & 크림치즈 토스트</h3>
+        <p>신선한 야채와 부드러운 크림치즈의 조화.<br>
+          가볍고 상큼하게 즐기고 싶을 때 딱!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTRO -->
+  <section class="outro">
+    <h2>지금 바로<br><span>이삭토스트</span>를<br>만나보세요!</h2>
+    <p>전국 1,300개 이상 매장에서<br>
+      언제나 따뜻하고 신선한 토스트를 드실 수 있습니다.</p>
+    <a class="cta-btn" href="#">매장 찾기</a>
+  </section>
+
+</div>
+</body>
+</html>
